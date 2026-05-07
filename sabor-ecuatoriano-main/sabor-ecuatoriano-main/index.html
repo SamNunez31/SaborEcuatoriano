@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#ff6b35" />
+  <title>Sabor Ecuatoriano · Auténtica comida del Ecuador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <link rel="manifest" href="./manifest.json" />
+</head>
+<body>
+  <!-- ENCABEZADO -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Sabor Ecuatoriano - Inicio">
+        <span class="brand-icon" aria-hidden="true">🇪🇨</span>
+        <span class="brand-text">Sabor Ecuatoriano</span>
+      </a>
+
+      <!-- NAVEGACIÓN -->
+      <nav role="navigation" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#catalogo">Menú</a></li>
+          <li><a href="#carrito">Carrito (<span id="nav-count">0</span>)</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container" role="main">
+
+    <!-- HERO -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Auténtica comida ecuatoriana</h1>
+      <p>Pide tus platos favoritos. Tu carrito se guarda automáticamente.</p>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" aria-labelledby="catalogo-title">
+      <h2 id="catalogo-title">Nuestro menú</h2>
+      <div id="status-catalogo" class="status" aria-live="polite">Cargando platos…</div>
+      <ul id="lista-productos" class="grid-cards" aria-live="polite"></ul>
+    </section>
+
+    <!-- CARRITO -->
+    <section id="carrito" aria-labelledby="carrito-title">
+      <h2 id="carrito-title">Tu carrito</h2>
+      <div id="carrito-contenido" aria-live="polite">
+        <p class="muted">Aún no has agregado platos.</p>
+      </div>
+      <div class="carrito-resumen" id="carrito-resumen" hidden>
+        <p>Subtotal: <strong>$<span id="subtotal">0.00</span></strong></p>
+        <p>IVA (15%): <strong>$<span id="iva">0.00</span></strong></p>
+        <p class="total">Total: <strong>$<span id="total">0.00</span></strong></p>
+        <button type="button" class="btn btn-primary" id="btn-vaciar">Vaciar carrito</button>
+      </div>
+      <p class="muted small" id="ultima-actualizacion"></p>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" aria-labelledby="contacto-title">
+      <h2 id="contacto-title">Finaliza tu pedido</h2>
+      <form id="form-contacto" novalidate>
+        <div class="field">
+          <label for="nombre">Nombre completo <span aria-hidden="true">*</span></label>
+          <input id="nombre" name="nombre" type="text"
+                 required aria-required="true"
+                 aria-describedby="err-nombre" autocomplete="name" />
+          <small class="error" id="err-nombre" aria-live="polite"></small>
+        </div>
+
+        <div class="field">
+          <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email"
+                 required aria-required="true"
+                 aria-describedby="err-email" autocomplete="email" />
+          <small class="error" id="err-email" aria-live="polite"></small>
+        </div>
+
+        <div class="field">
+          <label for="telefono">Teléfono (10 dígitos) <span aria-hidden="true">*</span></label>
+          <input id="telefono" name="telefono" type="tel"
+                 required aria-required="true"
+                 aria-describedby="err-telefono" autocomplete="tel"
+                 inputmode="numeric" maxlength="10" />
+          <small class="error" id="err-telefono" aria-live="polite"></small>
+        </div>
+
+        <div class="field">
+          <label for="cedula">Cédula (10 dígitos) <span aria-hidden="true">*</span></label>
+          <input id="cedula" name="cedula" type="text"
+                 required aria-required="true"
+                 aria-describedby="err-cedula"
+                 inputmode="numeric" maxlength="10" />
+          <small class="error" id="err-cedula" aria-live="polite"></small>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Confirmar pedido</button>
+        </div>
+
+        <div id="form-feedback" class="feedback" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- PIE -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <small>© 2025 Sabor Ecuatoriano · Proyecto académico PUCE Virtual</small>
+    </div>
+  </footer>
+
+  <!-- Scripts modulares -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
